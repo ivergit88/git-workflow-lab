@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  background: #f5f5f0;
+  color: #202820;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+main {
+  width: min(38rem, calc(100% - 2rem));
+  margin: 3rem auto;
+}
+
+h1 {
+  line-height: 1.2;
+}
+
+a {
+  color: #165742;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
