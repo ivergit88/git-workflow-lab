@@ -27,8 +27,16 @@
 
     <h2>Конфликт при слиянии</h2>
     <ol>
-      <li>Выполнить <code>git status</code> и найти конфликтующие файлы.</li>
-      <li>Выбрать итоговый текст и убрать маркеры конфликта.</li>
+      <li>
+        Выполнить <code>git status</code> и открыть файлы из раздела <code>Unmerged paths</code>.
+        <pre><code>Unmerged paths:
+    both modified:   docs/index.html</code></pre>
+      </li>
+      <li>
+        В конфликтующем файле <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> отмечает начало блока,
+        <code>=======</code> разделяет два варианта текста, а <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> закрывает блок.
+        Выбрать один вариант или объединить оба, удалить все три маркера и сохранить файл.
+      </li>
       <li>Добавить исправленные файлы в индекс и выполнить <code>git commit</code>.</li>
     </ol>
     <p><a href="https://github.com/ivergit88/git-workflow-lab">Репозиторий на GitHub</a></p>
