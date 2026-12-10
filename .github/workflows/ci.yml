@@ -16,3 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests -v
+      - name: TruffleHog
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/trufflehog.tar.gz"
+          curl -fsSL --max-time 120 -o "$archive" https://github.com/trufflesecurity/trufflehog/releases/download/v3.100.1/trufflehog_3.100.1_linux_amd64.tar.gz
+          echo "b2460688116f29ce33f1afe16d14fef3fa3db928e74ba55a6c9fed392c60ad69  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" trufflehog
+          snapshot="$(mktemp -d)"
+          git archive HEAD | tar -x -C "$snapshot"
+          "$RUNNER_TEMP/trufflehog" filesystem "$snapshot" --no-update --no-verification \
+            --results=unverified --fail --fail-on-scan-errors --json \
+            | jq -r '"\(.DetectorName): \(.SourceMetadata.Data.Filesystem.file):\(.SourceMetadata.Data.Filesystem.line)"'
