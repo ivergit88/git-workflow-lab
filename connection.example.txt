@@ -1,2 +1,2 @@
-# Вымышленная строка для проверки CI
-DATABASE_URL=postgres://lab_student:FakeOnly_7mQ94xN21@lab.example.invalid:5432/git_lab
+# Укажите строку подключения в локальном окружении
+DATABASE_URL=
